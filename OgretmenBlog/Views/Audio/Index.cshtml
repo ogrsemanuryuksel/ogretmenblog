@@ -1,0 +1,55 @@
+@model List<string>
+    @{
+    ViewData["Title"] = "Ses Yükle";
+    var msg = TempData["Msg"] as string;
+    }
+
+    <header class="masthead" style="background-image: url('/assets/img/post-bg.jpg')">
+        <div class="container position-relative px-4 px-lg-5">
+            <div class="page-heading">
+                <h1>Ses Dosyasý</h1>
+                <span class="subheading">Yükle ve dinle</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container px-4 px-lg-5 mt-5">
+
+        @if (!string.IsNullOrWhiteSpace(msg))
+        {
+        <div class="alert alert-info">@msg</div>
+        }
+
+        <h2 class="mb-3">Ses Yükle</h2>
+
+        <form asp-controller="Audio" asp-action="Upload" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <input class="form-control" type="file" name="file" accept="audio/*" />
+            </div>
+            <button class="btn btn-primary" type="submit">Yükle</button>
+        </form>
+
+        <hr class="my-4" />
+
+        <h2 class="mb-3">Yüklenen Sesler</h2>
+
+        @if (Model == null || Model.Count == 0)
+        {
+        <p>Henüz ses dosyasý yok.</p>
+        }
+        else
+        {
+        <ul class="list-unstyled">
+            @foreach (var f in Model)
+            {
+            <li class="mb-4">
+                <div><strong>@f</strong></div>
+                <audio controls preload="none" style="width:100%;">
+                    <source src="~/uploads/audio/@f" />
+                    Tarayýcýn audio oynatmayý desteklemiyor.
+                </audio>
+            </li>
+            }
+        </ul>
+        }
+    </div>
